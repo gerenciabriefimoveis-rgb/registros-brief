@@ -583,8 +583,10 @@ function enviar() {
 /* depois de salvar: comparativo (com a vistoria de entrada) e, na Vistoria final, o laudo em Word (se o motor mandar laudoFinal) */
 function aposVisita(pastaId, tipo, entrada) {
   var laudo = !!cfg.laudoFinal && tipo === 'Vistoria final';
-  if (entrada && (cfg.compararTipos || []).indexOf(tipo) >= 0) comecarComparativo(pastaId, laudo ? function () { comecarLaudo(pastaId); } : null);
-  else if (laudo) comecarLaudo(pastaId);
+  // comparativo e laudo são pedidos JUNTOS, logo ao salvar: cada um termina no servidor mesmo se o app
+  // for fechado ou recarregado depois (03/12/2026: o laudo da 65 A não saiu porque o app recarregou antes)
+  if (entrada && (cfg.compararTipos || []).indexOf(tipo) >= 0) comecarComparativo(pastaId, null);
+  if (laudo) comecarLaudo(pastaId);
 }
 function comecarLaudo(pastaId) {
   var fl = $('fimLaudo');
